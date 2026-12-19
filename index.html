@@ -999,17 +999,6 @@
     }
 
     function initStatus() {
-      const dot = document.getElementById('statusDot');
-      const txt = document.getElementById('statusText');
-      if (useFirebase) {
-        dot.style.display = 'inline-block';
-        dot.classList.add('live');
-        txt.textContent = 'ออนไลน์';
-      } else {
-        dot.style.display = 'none';
-        dot.classList.remove('live');
-        txt.textContent = 'ออฟไลน์';
-      }
       updateUserPill();
       updateAdminPill();
       if (!myNickname && !toParam) {
