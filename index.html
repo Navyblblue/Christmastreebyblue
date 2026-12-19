@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ต้นคริสต์มาสส่งความสุข & ตู้จดหมายส่วนตัว 🎄✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-top: #102a22;
+      --bg-bottom: #081511;
+      --gold: #fde68a;
+      --amber: #f59e0b;
+      --red: #c92a2a;
+      --cream: #fff9db;
+      --kraft-light: #f3e8d2;
+      --kraft-mid: #e6d5b8;
+      --kraft-dark: #d2ba92;
+      --text-dark: #3b2f2f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Mali', cursive, sans-serif;
+      background: radial-gradient(circle at 50% 25%, #1d4a3a 0%, var(--bg-top) 45%, var(--bg-bottom) 100%);
+      color: var(--cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* หิมะตก + เอฟเฟกต์วิ้งๆ */
+    .fx-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .snowflake {
+      position: absolute;
+      top: -20px;
+      color: rgba(255, 255, 255, 0.85);
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fff9db;
+      box-shadow: 0 0 12px #fde047, 0 0 20px #f59e0b;
+      animation: twinkleSparkle 2.4s ease-in-out infinite;
+    }
+    @keyframes twinkleSparkle {
+      0%, 100% { opacity: 0.1; transform: scale(0.5); }
+      50% { opacity: 1; transform: scale(1.4); }
+    }
+
+    /* ปุ่มเปิด-ปิดเพลงมุมซ้ายบน */
+    .music-fab {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 9999;
+      background: rgba(20, 60, 46, 0.94);
+      border: 2px solid #fde68a;
+      border-radius: 18px;
+      padding: 10px 14px;
+      color: #fde68a;
+      font-family: 'Mali', cursive, sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .music-fab:hover { transform: scale(1.06); }
+    .music-fab.playing {
+      background: rgba(245, 158, 11, 0.95);
+      color: #2b1d0e;
+      box-shadow: 0 0 18px rgba(253, 230, 138, 0.65);
+    }
+
+    /* ปุ่มตู้จดหมายมุมขวาบน + จุดแจ้งเตือน */
+    .mailbox-fab {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 9999;
+      background: linear-gradient(135deg, #c92a2a, #991b1b);
+      border: 2px solid #fde68a;
+      border-radius: 18px;
+      padding: 10px 14px;
+      color: #fff;
+      font-family: 'Mali', cursive, sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.2s;
+    }
+    .mailbox-fab:hover { transform: scale(1.06); }
+    .notif-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: #ff2a5f;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+      animation: bounce 1.2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 68px 16px 70px;
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: clamp(1.7rem, 5vw, 2.5rem);
+      color: var(--gold);
+      text-shadow: 0 3px 16px rgba(245, 158, 11, 0.45);
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      font-size: 0.95rem;
+      color: #e2e8f0;
+      margin-bottom: 12px;
+    }
+
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(253, 230, 138, 0.25);
+      font-size: 0.8rem;
+      color: var(--cream);
+      font-family: 'Mali', cursive, sans-serif;
+    }
+    .user-pill {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: rgba(253, 230, 138, 0.55);
+      color: var(--gold);
+      cursor: pointer;
+    }
+    .admin-pill {
+      background: rgba(15, 23, 42, 0.72);
+      border-color: rgba(253, 230, 138, 0.45);
+      color: #fde68a;
+      cursor: pointer;
+    }
+    .admin-pill.active {
+      background: rgba(220, 38, 38, 0.85);
+      border-color: #fde047;
+      color: #fff;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #fbbf24; }
+    .dot.live { background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .btn {
+      font-family: 'Mali', cursive, sans-serif;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, filter 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn-sm { padding: 6px 14px; font-size: 0.85rem; }
+    .btn-red { background: var(--red); color: #fff; box-shadow: 0 4px 14px rgba(201, 42, 42, 0.45); }
+    .btn-gold { background: var(--amber); color: #2b1d0e; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35); }
+    .btn-soft { background: rgba(255, 255, 255, 0.14); color: var(--cream); border: 1px solid rgba(253, 230, 138, 0.4); }
+
+    /* พื้นที่ต้นคริสต์มาส */
+    .tree-stage {
+      position: relative;
+      width: min(100%, 460px);
+      height: 540px;
+      margin: 6px auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tree-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.52));
+    }
+    .star-topper {
+      transform-origin: 200px 58px;
+      animation: starPulse 2s ease-in-out infinite alternate;
+    }
+    @keyframes starPulse {
+      from { filter: drop-shadow(0 0 8px #fde047); transform: scale(0.95); }
+      to { filter: drop-shadow(0 0 22px #facc15); transform: scale(1.06); }
+    }
+    .fairy-dot { animation: fairyBlink 1.8s ease-in-out infinite alternate; }
+    .fairy-dot.d2 { animation-delay: 0.6s; }
+    .fairy-dot.d3 { animation-delay: 1.2s; }
+    @keyframes fairyBlink {
+      0% { opacity: 0.35; }
+      100% { opacity: 1; }
+    }
+
+    .ornaments-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .ornament {
+      position: absolute;
+      width: 46px;
+      height: 46px;
+      transform: translate(-50%, -50%) rotate(var(--tilt, -8deg));
+      border-radius: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.4), 0 0 12px rgba(253, 230, 138, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: transform 0.25s ease, box-shadow 0.2s;
+      animation: sway 3.4s ease-in-out infinite alternate;
+    }
+    .ornament:hover {
+      transform: translate(-50%, -50%) rotate(0deg) scale(1.22) !important;
+      box-shadow: 0 0 20px #fde047;
+      z-index: 10;
+    }
+    @keyframes sway {
+      from { margin-left: -2px; }
+      to { margin-left: 2px; }
+    }
+
+    .tree-hint {
+      font-size: 0.88rem;
+      color: #fde68a;
+      background: rgba(0, 0, 0, 0.3);
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+
+    /* โซนรายชื่อเพื่อน */
+    .friends-panel {
+      max-width: 720px;
+      margin: 0 auto;
+      background: rgba(15, 38, 29, 0.72);
+      border: 1.5px solid rgba(253, 230, 138, 0.38);
+      border-radius: 22px;
+      padding: 18px 20px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+    .friends-panel h2 { font-size: 1.15rem; color: var(--gold); margin-bottom: 6px; }
+    .friends-desc { font-size: 0.84rem; color: #cbd5e1; margin-bottom: 14px; }
+    .friends-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .friend-chip {
+      font-family: 'Mali', cursive, sans-serif;
+      background: rgba(255, 249, 219, 0.14);
+      border: 1.5px solid rgba(253, 230, 138, 0.45);
+      color: var(--cream);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .friend-chip:hover { background: var(--amber); color: #2b1d0e; transform: translateY(-2px); }
+    .friend-chip.is-me { background: rgba(74, 222, 128, 0.2); border-color: #4ade80; }
+
+    /* Modal ทั่วไป */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      padding: 14px;
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal {
+      background: #173c2e;
+      border: 2px solid rgba(253, 230, 138, 0.5);
+      border-radius: 22px;
+      max-width: 510px;
+      width: 100%;
+      padding: 20px;
+      text-align: left;
+      max-height: 94vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+    .modal h2 { text-align: center; color: var(--gold); margin-bottom: 12px; font-size: 1.32rem; }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.88rem; margin-bottom: 5px; color: var(--cream); }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(0, 0, 0, 0.35);
+      color: #fff;
+      font-family: 'Mali', cursive, sans-serif;
+      font-size: 0.92rem;
+    }
+    .form-group select option { background: #173c2e; color: #fff; }
+    .form-group textarea { min-height: 75px; resize: vertical; }
+
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .mode-btn {
+      font-family: 'Mali', cursive, sans-serif;
+      padding: 8px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(0, 0, 0, 0.25);
+      color: #e2e8f0;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .mode-btn.active { background: #f59e0b; color: #2b1d0e; border-color: #fde68a; }
+
+    .color-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .swatch {
+      width: 26px; height: 26px; border-radius: 50%; cursor: pointer;
+      border: 2px solid transparent; transition: transform 0.15s;
+    }
+    .swatch.active { border-color: #fff; transform: scale(1.18); box-shadow: 0 0 8px rgba(255,255,255,0.6); }
+
+    /* กระดานกระดาษเปล่าสำหรับวาดอิสระ */
+    .canvas-box {
+      background: #fffdf6;
+      border: 2px solid rgba(253, 230, 138, 0.7);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    #drawCanvas {
+      width: 100%;
+      height: 220px;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+      background: #fffdf6;
+    }
+    .draw-tools {
+      background: rgba(11, 31, 22, 0.96);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .palette-12 { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }
+    @media (max-width: 440px) { .palette-12 { grid-template-columns: repeat(6, 1fr); gap: 6px; } }
+    .paint-color {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid rgba(255,255,255,0.25);
+      transition: transform 0.12s;
+    }
+    .paint-color.active { border-color: #fff; transform: scale(1.18); box-shadow: 0 0 8px #fde047; }
+    .brush-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; }
+    .brush-btns { display: flex; gap: 4px; flex-wrap: wrap; }
+    .tool-btn {
+      font-family: 'Mali', cursive, sans-serif;
+      font-size: 0.74rem;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      cursor: pointer;
+    }
+    .tool-btn.active { background: #fde047; color: #1f2937; font-weight: 700; border-color: #fff; }
+    .size-wrap { display: flex; align-items: center; gap: 4px; font-size: 0.72rem; color: #fde68a; }
+    .size-wrap input[type="range"] { width: 64px; padding: 0; accent-color: #fde047; }
+
+    /* ซองจดหมายแบบกางอ่านชัด ไม่ติดเลเยอร์ทับ */
+    .envelope-modal {
+      position: relative;
+      z-index: 2;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      max-width: 440px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      overflow: visible;
+    }
+    .envelope-toolbar {
+      width: 100%;
+      max-width: 390px;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 20;
+    }
+    .admin-tag {
+      font-size: 0.82rem;
+      color: #fde68a;
+      background: rgba(16, 42, 34, 0.92);
+      border: 1px solid rgba(253, 230, 138, 0.55);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .envelope-scene {
+      position: relative;
+      z-index: 5;
+      pointer-events: auto;
+      width: 100%;
+      max-width: 390px;
+      min-height: 240px;
+      cursor: pointer;
+      margin-top: 12px;
+      transform: rotate(-2.5deg);
+      transition: transform 0.35s ease;
+    }
+    .envelope-scene.open { transform: rotate(0deg); }
+    .envelope-back {
+      position: relative;
+      width: 100%;
+      min-height: 220px;
+      background: var(--kraft-mid);
+      border-radius: 14px;
+      padding: 20px 14px 14px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      border: 2px solid rgba(253, 230, 138, 0.35);
+    }
+    .envelope-letter {
+      position: relative;
+      z-index: 6;
+      background: #fffdf6;
+      color: var(--text-dark);
+      border-radius: 12px;
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+      border: 1px solid #eadcc2;
+      max-height: 112px;
+      overflow: hidden;
+      opacity: 0.9;
+      transition: max-height 0.45s ease, opacity 0.3s ease, transform 0.45s ease;
+    }
+    .envelope-scene.open .envelope-letter {
+      max-height: 360px;
+      overflow-y: auto;
+      opacity: 1;
+      transform: translateY(-6px);
+    }
+    .envelope-letter img {
+      max-width: 100%;
+      max-height: 185px;
+      border-radius: 10px;
+      border: 1px solid #efe4cf;
+      margin-bottom: 10px;
+      background: #fffdf6;
+    }
+    .envelope-letter p {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      margin-bottom: 10px;
+      color: #3f3126;
+    }
+    .letter-meta {
+      font-size: 0.82rem;
+      color: #a63a2b;
+      font-weight: 700;
+      border-top: 1px dashed #d8c7a8;
+      padding-top: 8px;
+    }
+    .wax-seal {
+      display: none;
+    }
+    .envelope-scene:not(.open) .wax-seal {
+      display: flex;
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #d64545, #962323);
+      border: 2px solid #f7d9d9;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .env-hint {
+      font-size: 0.88rem;
+      color: var(--gold);
+      background: rgba(0, 0, 0, 0.45);
+      padding: 6px 16px;
+      border-radius: 999px;
+    }
+
+    /* รายการจดหมายในตู้ส่วนตัว */
+    .inbox-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .inbox-item {
+      background: #fff9db;
+      color: var(--text-dark);
+      padding: 12px 14px;
+      border-radius: 14px;
+      cursor: pointer;
+      border-left: 5px solid var(--red);
+      transition: transform 0.15s;
+    }
+    .inbox-item:hover { transform: translateX(3px); }
+    .inbox-item.unread { border-left-color: #ff2a5f; box-shadow: 0 0 12px rgba(255, 42, 95, 0.35); }
+    .inbox-head { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; color: #991b1b; margin-bottom: 4px; }
+    .inbox-preview { font-size: 0.88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fde047;
+      color: #1f2937;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      z-index: 20000;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <div class="fx-layer" id="fxLayer"></div>
+
+  <button class="music-fab" id="musicBtn" onclick="toggleMusic()">
+    🔇 เปิดเพลงกรุ๊งกริ๊ง
+  </button>
+
+  <button class="mailbox-fab" onclick="openMailboxModal()">
+    📮 ตู้จดหมาย
+    <span class="notif-badge" id="notifBadge">0</span>
+  </button>
+
+  <div class="container">
+    <header>
+      <h1>🎄 ต้นคริสต์มาสส่งความสุข ✨</h1>
+      <p class="subtitle">แขวนจดหมายอวยพรไว้บนต้น หรือแอบส่งเข้าตู้จดหมายส่วนตัวให้เพื่อนก็ได้นะ</p>
+      <div class="status-row">
+        <div class="status-pill">
+          <span class="dot" id="statusDot"></span>
+          <span id="statusText">กำลังเชื่อมต่อ...</span>
+        </div>
+        <button class="status-pill user-pill" id="userPill" onclick="openNicknameModal()">
+          👤 กรอกชื่อเล่นของคุณ
+        </button>
+        <button class="status-pill admin-pill" id="adminPill" onclick="openAdminModal()">
+          🔐 แอดมิน
+        </button>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <button class="btn btn-red" onclick="openWriteModal('tree')">✍️ แขวนจดหมายบนต้นไม้</button>
+      <button class="btn btn-gold" onclick="openWriteModal('private')">💌 ส่งจดหมายส่วนตัวให้เพื่อน</button>
+      <button class="btn btn-soft" onclick="copyShareLink()">🔗 คัดลอกลิงก์แชร์</button>
+    </div>
+
+    <div class="tree-stage">
+      <svg class="tree-svg" viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="200" cy="466" rx="158" ry="22" fill="rgba(255,255,255,0.18)"/>
+        <rect x="174" y="418" width="52" height="52" rx="8" fill="#5c3a21"/>
+        <g>
+          <rect x="92" y="422" width="52" height="44" rx="6" fill="#c92a2a"/>
+          <rect x="113" y="422" width="10" height="44" fill="#fde047"/>
+          <rect x="92" y="438" width="52" height="9" fill="#fde047"/>
+          <rect x="148" y="436" width="38" height="32" rx="5" fill="#1e40af"/>
+          <rect x="163" y="436" width="8" height="32" fill="#f9a8d4"/>
+          <rect x="234" y="426" width="48" height="42" rx="6" fill="#15803d"/>
+          <rect x="254" y="426" width="8" height="42" fill="#fde047"/>
+          <rect x="234" y="442" width="48" height="8" fill="#fde047"/>
+          <rect x="286" y="440" width="34" height="28" rx="5" fill="#f59e0b"/>
+          <rect x="299" y="440" width="7" height="28" fill="#fff"/>
+        </g>
+
+        <path d="M200 135 L42 426 L358 426 Z" fill="#134e2a"/>
+        <path d="M200 108 L64 344 L336 344 Z" fill="#166534"/>
+        <path d="M200 80 L94 260 L306 260 Z" fill="#15803d"/>
+        <path d="M200 58 L126 178 L274 178 Z" fill="#1b8a42"/>
+
+        <path d="M138 178 Q200 206 262 178" stroke="#fde68a" stroke-width="3" stroke-dasharray="5 6" opacity="0.85"/>
+        <path d="M104 260 Q200 298 296 260" stroke="#fde68a" stroke-width="3" stroke-dasharray="5 6" opacity="0.85"/>
+        <path d="M70 352 Q200 398 330 352" stroke="#fde68a" stroke-width="3" stroke-dasharray="5 6" opacity="0.85"/>
+
+        <g transform="translate(200,136)">
+          <ellipse cx="-10" cy="0" rx="10" ry="6" fill="#dc2626"/>
+          <ellipse cx="10" cy="0" rx="10" ry="6" fill="#dc2626"/>
+          <circle cx="0" cy="0" r="4.5" fill="#fde047"/>
+        </g>
+        <g transform="translate(148,295)">
+          <ellipse cx="-9" cy="0" rx="9" ry="5" fill="#dc2626"/>
+          <ellipse cx="9" cy="0" rx="9" ry="5" fill="#dc2626"/>
+          <circle cx="0" cy="0" r="4" fill="#fde047"/>
+        </g>
+        <g transform="translate(256,315)">
+          <ellipse cx="-9" cy="0" rx="9" ry="5" fill="#dc2626"/>
+          <ellipse cx="9" cy="0" rx="9" ry="5" fill="#dc2626"/>
+          <circle cx="0" cy="0" r="4" fill="#fde047"/>
+        </g>
+
+        <circle cx="165" cy="176" r="8" fill="#ef4444"/>
+        <circle cx="235" cy="176" r="7" fill="#facc15"/>
+        <circle cx="128" cy="248" r="9" fill="#f59e0b"/>
+        <circle cx="200" cy="238" r="8" fill="#e2e8f0"/>
+        <circle cx="272" cy="252" r="9" fill="#ef4444"/>
+        <circle cx="96" cy="340" r="9" fill="#3b82f6"/>
+        <circle cx="176" cy="368" r="10" fill="#ec4899"/>
+        <circle cx="238" cy="378" r="9" fill="#facc15"/>
+        <circle cx="308" cy="348" r="9" fill="#ef4444"/>
+        <circle cx="136" cy="402" r="8" fill="#fde047"/>
+        <circle cx="282" cy="404" r="8" fill="#e2e8f0"/>
+
+        <circle class="fairy-dot" cx="152" cy="188" r="4.5" fill="#fef08a"/>
+        <circle class="fairy-dot d2" cx="200" cy="196" r="4.5" fill="#fca5a5"/>
+        <circle class="fairy-dot d3" cx="248" cy="188" r="4.5" fill="#93c5fd"/>
+        <circle class="fairy-dot d2" cx="116" cy="272" r="5" fill="#fef08a"/>
+        <circle class="fairy-dot" cx="168" cy="284" r="4.5" fill="#86efac"/>
+        <circle class="fairy-dot d3" cx="232" cy="284" r="4.5" fill="#fca5a5"/>
+        <circle class="fairy-dot" cx="286" cy="272" r="5" fill="#fef08a"/>
+        <circle class="fairy-dot d3" cx="84" cy="366" r="5" fill="#fef08a"/>
+        <circle class="fairy-dot d2" cx="152" cy="384" r="5" fill="#fca5a5"/>
+        <circle class="fairy-dot" cx="212" cy="388" r="5" fill="#93c5fd"/>
+        <circle class="fairy-dot d2" cx="272" cy="382" r="5" fill="#fef08a"/>
+        <circle class="fairy-dot d3" cx="318" cy="366" r="5" fill="#86efac"/>
+
+        <g class="star-topper">
+          <polygon points="200,14 212,47 247,47 219,67 229,101 200,81 171,101 181,67 153,47 188,47" fill="#fde047" stroke="#fef9c3" stroke-width="2"/>
+        </g>
+      </svg>
+      <div class="ornaments-layer" id="ornamentsLayer"></div>
+    </div>
+
+    <div class="tree-hint" id="treeHint">กดที่ของตกแต่งบนต้นคริสต์มาสเพื่อเปิดซองจดหมายได้เลย 💌</div>
+
+    <section class="friends-panel">
+      <h2>🧑‍🎄 รายชื่อเพื่อนบนต้นคริสต์มาส</h2>
+      <p class="friends-desc">กดที่ชื่อเพื่อนเพื่อส่งจดหมายส่วนตัวเข้าตู้ของคนนั้นได้เลย!</p>
+      <div class="friends-grid" id="friendsGrid">
+        <span style="font-size:0.86rem; color:#cbd5e1;">ยังไม่มีรายชื่อเพื่อน มาลงชื่อเล่นเป็นคนแรกกันเถอะ!</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal เข้าสู่โหมดแอดมิน -->
+  <div class="modal-backdrop" id="adminModal" onclick="handleBackdropClose(event, 'adminModal')">
+    <div class="modal" style="max-width:400px;" onclick="event.stopPropagation()">
+      <h2>🔐 สิทธิ์แอดมินต้นคริสต์มาส</h2>
+      <p id="adminStatusText" style="font-size:0.86rem; color:#e2e8f0; text-align:center; margin-bottom:14px;">
+        กรอกรหัสผ่านแอดมินเพื่อเปิดสิทธิ์ลบจดหมายบนต้นไม้
+      </p>
+      <div class="form-group" id="adminPassGroup">
+        <input type="password" id="adminPassInput" placeholder="รหัสผ่านแอดมิน" maxlength="40">
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
+        <button class="btn btn-soft" type="button" onclick="closeModal('adminModal')">ปิด</button>
+        <button class="btn btn-red" type="button" id="btnLogoutAdmin" style="display:none;" onclick="logoutAdmin()">ออกจากโหมดแอดมิน</button>
+        <button class="btn btn-gold" type="button" id="btnLoginAdmin" onclick="loginAdmin()">ยืนยันแอดมิน</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal กรอกชื่อเล่น -->
+  <div class="modal-backdrop" id="nicknameModal">
+    <div class="modal" style="max-width:400px;">
+      <h2>🎄 ยินดีต้อนรับ! ชื่อเล่นอะไรเอ่ย?</h2>
+      <p style="font-size:0.86rem; color:#e2e8f0; text-align:center; margin-bottom:14px;">
+        กรอกชื่อเล่นที่เพื่อนๆ รู้จัก เพื่อให้ชื่อไปขึ้นบนหน้าเว็บ และเปิดตู้จดหมายส่วนตัวของคุณอัตโนมัติ
+      </p>
+      <div class="form-group">
+        <input type="text" id="nicknameInput" placeholder="เช่น มิ้นท์, เพชร, มายด์..." maxlength="24">
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button class="btn btn-soft" onclick="closeModal('nicknameModal')">ไว้ทีหลัง</button>
+        <button class="btn btn-gold" onclick="saveNickname()">เข้าสู่ต้นคริสต์มาส ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal เขียนจดหมาย & วาดบนกระดาษเปล่า -->
+  <div class="modal-backdrop" id="writeModal">
+    <div class="modal">
+      <h2>เขียนการ์ด & วาดบนกระดาษเปล่า 🎨</h2>
+      <div class="mode-switch">
+        <button type="button" class="mode-btn active" id="modeTree" onclick="setWriteMode('tree')">🎄 แปะบนต้น (ทุกคนอ่านได้)</button>
+        <button type="button" class="mode-btn" id="modePrivate" onclick="setWriteMode('private')">📮 ส่งเข้าตู้ส่วนตัวเพื่อน</button>
+      </div>
+
+      <div class="form-group" id="recipientGroup" style="display:none;">
+        <label>เลือกชื่อเพื่อนที่ต้องการส่งจดหมายส่วนตัวให้</label>
+        <select id="recipientSelect"></select>
+      </div>
+
+      <div class="form-group">
+        <label>จาก (ไม่ระบุตัวตนก็ได้ หรือใช้ชื่อเล่นตัวเอง)</label>
+        <input type="text" id="authorInput" placeholder="เช่น ซานต้าลับ, เพื่อนร่วมโลก..." maxlength="30">
+      </div>
+
+      <div class="form-group">
+        <label>ข้อความที่อยากบอก (เว้นว่างได้ถ้าอยากส่งแค่ภาพวาด)</label>
+        <textarea id="messageInput" placeholder="เขียนคำอวยพรหรือความในใจได้เลยนะ..."></textarea>
+      </div>
+
+      <div class="form-group" id="ornamentStyleGroup">
+        <label>เลือกสีซองจดหมายบนต้นคริสต์มาส</label>
+        <div class="color-row">
+          <div class="swatch active" data-color="#ef4444" style="background:#ef4444;"></div>
+          <div class="swatch" data-color="#f59e0b" style="background:#f59e0b;"></div>
+          <div class="swatch" data-color="#3b82f6" style="background:#3b82f6;"></div>
+          <div class="swatch" data-color="#ec4899" style="background:#ec4899;"></div>
+          <div class="swatch" data-color="#a855f7" style="background:#a855f7;"></div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>กระดาษเปล่าสำหรับวาดตกแต่งอิสระ (12 สี + บรัชพื้นฐาน)</label>
+        <div class="canvas-box">
+          <canvas id="drawCanvas" width="460" height="220"></canvas>
+          <div class="draw-tools">
+            <div class="palette-12" id="palette12"></div>
+            <div class="brush-row">
+              <div class="brush-btns">
+                <button type="button" class="tool-btn active" data-brush="pen" onclick="setBrush('pen', this)">✏️ ปากกา</button>
+                <button type="button" class="tool-btn" data-brush="glow" onclick="setBrush('glow', this)">✨ วิ้งๆ</button>
+                <button type="button" class="tool-btn" data-brush="spray" onclick="setBrush('spray', this)">🖌️ สเปรย์</button>
+                <button type="button" class="tool-btn" data-brush="eraser" onclick="setBrush('eraser', this)">🧽 ยางลบ</button>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <div class="size-wrap">
+                  <span>ขนาด</span>
+                  <input type="range" id="brushSize" min="2" max="24" value="5">
+                </div>
+                <button type="button" class="tool-btn" onclick="clearCanvas()">ล้าง</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:12px;">
+        <button class="btn btn-soft" onclick="closeModal('writeModal')">ยกเลิก</button>
+        <button class="btn btn-red" id="btnSubmit" onclick="submitLetter()">ใส่ซองส่งเลย! 💌</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal เปิดซองจดหมาย -->
+  <div class="modal-backdrop" id="readModal" onclick="handleBackdropClose(event, 'readModal')">
+    <div class="envelope-modal" onclick="event.stopPropagation()">
+      <div class="envelope-toolbar" id="envelopeToolbar">
+        <span class="admin-tag" id="adminTag" style="display:none;">🛡️ โหมดแอดมิน</span>
+        <button class="btn btn-red btn-sm" id="btnDeleteLetter" style="display:none;" type="button" onclick="deleteCurrentLetter()">🗑️ ลบจดหมายนี้</button>
+      </div>
+      <div class="envelope-scene" id="envelopeScene" onclick="toggleEnvelopeOpen(event)">
+        <div class="envelope-back">
+          <div class="wax-seal">🎄</div>
+          <div class="envelope-letter" id="readContent"></div>
+        </div>
+      </div>
+      <div class="env-hint" id="envHint">แตะที่ซองจดหมายหรือปุ่มด้านล่างเพื่อกางจดหมายอ่าน 💌</div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; position:relative; z-index:20;">
+        <button class="btn btn-gold" id="btnToggleOpen" type="button" onclick="toggleEnvelopeOpen(event)">✉️ กางจดหมายอ่าน</button>
+        <button class="btn btn-soft" type="button" onclick="closeEnvelopeModal()">ปิดซองจดหมาย</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal ตู้จดหมายส่วนตัว -->
+  <div class="modal-backdrop" id="mailboxModal">
+    <div class="modal">
+      <h2>📮 ตู้จดหมายส่วนตัวของฉัน</h2>
+      <p id="myBoxStatus" style="text-align:center; font-size:0.86rem; color:#fde68a; margin-bottom:10px;"></p>
+      <div style="display:flex; justify-content:center; gap:8px; margin-bottom:10px;">
+        <button class="btn btn-soft" style="font-size:0.8rem; padding:6px 12px;" onclick="openNicknameModal()">✏️ เปลี่ยนชื่อเล่น</button>
+        <button class="btn btn-gold" style="font-size:0.8rem; padding:6px 12px;" onclick="copyMyPrivateLink()">🔗 คัดลอกลิงก์ตู้ของฉัน</button>
+      </div>
+      <div id="inboxList" class="inbox-list"></div>
+      <div style="text-align:right; margin-top:14px;">
+        <button class="btn btn-soft" onclick="closeModal('mailboxModal')">ปิด</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script>
+    // =========================================================================
+    // วางค่า firebaseConfig จาก Firebase Console ของคุณตรงนี้
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    // รหัสผ่านแอดมิน (เปลี่ยนเป็นรหัสของคุณเองก่อนอัปโหลดขึ้นเว็บ)
+    const ADMIN_PASSCODE = "xmas-admin-2026";
+    // =========================================================================
+
+    let db = null;
+    let useFirebase = false;
+    if (firebaseConfig.apiKey && firebaseConfig.apiKey !== "YOUR_API_KEY") {
+      try {
+        firebase.initializeApp(firebaseConfig);
+        db = firebase.firestore();
+        useFirebase = true;
+      } catch (e) { console.error(e); }
+    }
+
+    const ICONS = ['💌', '🎁', '⭐', '🔔', '❄️', '🎀'];
+    const BASIC_12_COLORS = [
+      '#1e293b', '#ef4444', '#f97316', '#facc15',
+      '#22c55e', '#14532d', '#06b6d4', '#3b82f6',
+      '#a855f7', '#ec4899', '#92400e', '#ffffff'
+    ];
+
+    let writeMode = 'tree';
+    let selectedColor = '#ef4444';
+    let paintColor = '#ef4444';
+    let currentBrush = 'pen';
+    let hasDrawn = false;
+    let myNickname = (localStorage.getItem('xmas_my_nickname') || '').trim();
+    let seenIds = JSON.parse(localStorage.getItem('xmas_seen_ids') || '[]');
+    let isAdmin = sessionStorage.getItem('xmas_is_admin') === '1';
+    let currentReadSource = '';
+    let currentReadIndex = -1;
+    let publicLetters = [];
+    let privateLetters = [];
+    let friendsList = [];
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const toParam = (urlParams.get('to') || '').trim();
+
+    function updateAdminPill() {
+      const pill = document.getElementById('adminPill');
+      if (!pill) return;
+      pill.classList.toggle('active', isAdmin);
+      pill.textContent = isAdmin ? '🛡️ แอดมิน (พร้อมลบ)' : '🔐 แอดมิน';
+    }
+
+    function openAdminModal() {
+      const status = document.getElementById('adminStatusText');
+      const passGroup = document.getElementById('adminPassGroup');
+      const btnLogout = document.getElementById('btnLogoutAdmin');
+      const btnLogin = document.getElementById('btnLoginAdmin');
+      const input = document.getElementById('adminPassInput');
+
+      if (isAdmin) {
+        status.textContent = 'คุณกำลังใช้งานในสิทธิ์แอดมิน สามารถเปิดซองบนต้นเพื่อลบจดหมายได้ทุกใบ';
+        passGroup.style.display = 'none';
+        btnLogout.style.display = 'inline-flex';
+        btnLogin.style.display = 'none';
+      } else {
+        status.textContent = 'กรอกรหัสผ่านแอดมินเพื่อเปิดสิทธิ์ลบจดหมายบนต้นไม้';
+        passGroup.style.display = 'block';
+        btnLogout.style.display = 'none';
+        btnLogin.style.display = 'inline-flex';
+        input.value = '';
+      }
+      document.getElementById('adminModal').classList.add('active');
+    }
+
+    function loginAdmin() {
+      const input = document.getElementById('adminPassInput').value;
+      if (input !== ADMIN_PASSCODE) {
+        return showToast('รหัสผ่านแอดมินไม่ถูกต้อง');
+      }
+      isAdmin = true;
+      sessionStorage.setItem('xmas_is_admin', '1');
+      updateAdminPill();
+      closeModal('adminModal');
+      refreshReadModalAdminUI();
+      showToast('เข้าสู่โหมดแอดมินแล้ว 🛡️');
+    }
+
+    function logoutAdmin() {
+      isAdmin = false;
+      sessionStorage.removeItem('xmas_is_admin');
+      updateAdminPill();
+      closeModal('adminModal');
+      refreshReadModalAdminUI();
+      showToast('ออกจากโหมดแอดมินแล้ว');
+    }
+
+    function refreshReadModalAdminUI() {
+      const btnDel = document.getElementById('btnDeleteLetter');
+      const adminTag = document.getElementById('adminTag');
+      const canDeleteOnTree = isAdmin && currentReadSource === 'public';
+      if (btnDel) btnDel.style.display = canDeleteOnTree ? 'inline-flex' : 'none';
+      if (adminTag) adminTag.style.display = isAdmin ? 'inline-flex' : 'none';
+    }
+
+    function initPalette() {
+      const wrap = document.getElementById('palette12');
+      wrap.innerHTML = BASIC_12_COLORS.map((hex, i) => `
+        <button type="button" class="paint-color ${hex === paintColor ? 'active' : ''}"
+          style="background:${hex};" data-hex="${hex}" aria-label="สีที่ ${i+1}"></button>
+      `).join('');
+      wrap.querySelectorAll('.paint-color').forEach(btn => {
+        btn.addEventListener('click', () => {
+          wrap.querySelectorAll('.paint-color').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          paintColor = btn.dataset.hex;
+          if (currentBrush === 'eraser') setBrush('pen', document.querySelector('[data-brush="pen"]'));
+        });
+      });
+    }
+
+    function setBrush(type, el) {
+      currentBrush = type;
+      document.querySelectorAll('.tool-btn[data-brush]').forEach(b => b.classList.remove('active'));
+      if (el) el.classList.add('active');
+    }
+
+    function initStatus() {
+      const dot = document.getElementById('statusDot');
+      const txt = document.getElementById('statusText');
+      if (useFirebase) {
+        dot.style.display = 'inline-block';
+        dot.classList.add('live');
+        txt.textContent = 'ออนไลน์';
+      } else {
+        dot.style.display = 'none';
+        dot.classList.remove('live');
+        txt.textContent = 'ออฟไลน์';
+      }
+      updateUserPill();
+      updateAdminPill();
+      if (!myNickname && !toParam) {
+        setTimeout(() => openNicknameModal(), 350);
+      }
+      if (toParam) {
+        setTimeout(() => openWriteModal('private', toParam), 300);
+      }
+    }
+
+    function updateUserPill() {
+      const pill = document.getElementById('userPill');
+      pill.textContent = myNickname ? `👤 ชื่อของฉัน: ${myNickname}` : '👤 กรอกชื่อเล่นของคุณ';
+    }
+
+    function openNicknameModal() {
+      document.getElementById('nicknameInput').value = myNickname;
+      document.getElementById('nicknameModal').classList.add('active');
+    }
+
+    async function saveNickname() {
+      const name = document.getElementById('nicknameInput').value.trim();
+      if (!name) return showToast('กรอกชื่อเล่นที่เพื่อนๆ รู้จักก่อนนะ');
+      myNickname = name;
+      localStorage.setItem('xmas_my_nickname', myNickname);
+      updateUserPill();
+
+      if (useFirebase) {
+        try {
+          await db.collection('xmas_friends').doc(name.toLowerCase()).set({
+            name: name,
+            joinedAtMs: Date.now()
+          }, { merge: true });
+        } catch (e) { console.error(e); }
+      } else {
+        const localFriends = JSON.parse(localStorage.getItem('xmas_local_friends') || '[]');
+        if (!localFriends.some(f => f.name === name)) {
+          localFriends.push({ name, joinedAtMs: Date.now() });
+          localStorage.setItem('xmas_local_friends', JSON.stringify(localFriends));
+        }
+        friendsList = localFriends;
+        renderFriends();
+      }
+
+      closeModal('nicknameModal');
+      listenPrivateMailbox();
+      showToast(`ยินดีต้อนรับ "${myNickname}"! เปิดตู้จดหมายให้แล้ว 📮`);
+    }
+
+    function listenFriends() {
+      if (useFirebase) {
+        db.collection('xmas_friends').onSnapshot(snap => {
+          friendsList = [];
+          snap.forEach(doc => friendsList.push(doc.data()));
+          friendsList.sort((a, b) => (a.joinedAtMs || 0) - (b.joinedAtMs || 0));
+          renderFriends();
+        });
+      } else {
+        friendsList = JSON.parse(localStorage.getItem('xmas_local_friends') || '[]');
+        if (myNickname && !friendsList.some(f => f.name === myNickname)) {
+          friendsList.push({ name: myNickname, joinedAtMs: Date.now() });
+        }
+        renderFriends();
+      }
+    }
+
+    function renderFriends() {
+      const grid = document.getElementById('friendsGrid');
+      const select = document.getElementById('recipientSelect');
+
+      if (!friendsList.length) {
+        grid.innerHTML = `<span style="font-size:0.86rem; color:#cbd5e1;">ยังไม่มีรายชื่อเพื่อน มาลงชื่อเล่นเป็นคนแรกกันเถอะ!</span>`;
+        select.innerHTML = `<option value="">-- ยังไม่มีรายชื่อเพื่อนในระบบ --</option>`;
+        return;
+      }
+
+      grid.innerHTML = friendsList.map(f => {
+        const isMe = f.name === myNickname;
+        return `<button class="friend-chip ${isMe ? 'is-me' : ''}" onclick="openWriteModal('private', '${escapeAttr(f.name)}')">
+          ${isMe ? '🟢' : '💌'} ${escapeHtml(f.name)}${isMe ? ' (ฉัน)' : ''}
+        </button>`;
+      }).join('');
+
+      select.innerHTML = `<option value="">-- เลือกชื่อเพื่อนที่จะส่งให้ --</option>` +
+        friendsList.map(f => `<option value="${escapeAttr(f.name)}">${escapeHtml(f.name)}${f.name === myNickname ? ' (ตัวเอง)' : ''}</option>`).join('');
+    }
+
+    function createEffects() {
+      const fx = document.getElementById('fxLayer');
+      const flakes = ['❄', '❅', '•'];
+      for (let i = 0; i < 30; i++) {
+        const s = document.createElement('div');
+        s.className = 'snowflake';
+        s.textContent = flakes[i % flakes.length];
+        s.style.left = Math.random() * 100 + 'vw';
+        s.style.fontSize = (Math.random() * 12 + 8) + 'px';
+        s.style.animationDuration = (Math.random() * 8 + 7) + 's';
+        s.style.animationDelay = (Math.random() * 6) + 's';
+        fx.appendChild(s);
+      }
+      for (let i = 0; i < 24; i++) {
+        const sp = document.createElement('div');
+        sp.className = 'sparkle';
+        sp.style.left = Math.random() * 100 + 'vw';
+        sp.style.top = Math.random() * 90 + 'vh';
+        sp.style.animationDelay = (Math.random() * 3) + 's';
+        fx.appendChild(sp);
+      }
+    }
+
+    function getOrnamentPos(index) {
+      const slots = [
+        [50, 29], [41, 39], [59, 39],
+        [34, 49], [50, 47], [66, 49],
+        [28, 60], [43, 59], [57, 59], [72, 60],
+        [24, 71], [38, 70], [52, 71], [66, 70], [77, 71],
+        [31, 79], [46, 79], [61, 79], [74, 79]
+      ];
+      if (index < slots.length) return slots[index];
+      const y = 38 + ((index * 17) % 42);
+      const spread = (y - 25) * 0.65;
+      return [50 + (Math.sin(index * 2.3) * spread), y];
+    }
+
+    function listenPublicTree() {
+      if (useFirebase) {
+        db.collection('xmas_tree_letters')
+          .where('type', '==', 'tree')
+          .onSnapshot(snap => {
+            publicLetters = [];
+            snap.forEach(doc => publicLetters.push({ id: doc.id, ...doc.data() }));
+            publicLetters.sort((a, b) => (a.createdAtMs || 0) - (b.createdAtMs || 0));
+            renderTree();
+          });
+      } else {
+        publicLetters = JSON.parse(localStorage.getItem('xmas_tree_public') || '[]');
+        renderTree();
+      }
+    }
+
+    function listenPrivateMailbox() {
+      if (!myNickname) {
+        privateLetters = [];
+        updateBadge();
+        return;
+      }
+      if (useFirebase) {
+        db.collection('xmas_tree_letters')
+          .where('type', '==', 'private')
+          .where('recipient', '==', myNickname)
+          .onSnapshot(snap => {
+            privateLetters = [];
+            snap.forEach(doc => privateLetters.push({ id: doc.id, ...doc.data() }));
+            privateLetters.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+            updateBadge();
+            if (document.getElementById('mailboxModal').classList.contains('active')) renderInbox();
+          });
+      } else {
+        const all = JSON.parse(localStorage.getItem('xmas_tree_private') || '[]');
+        privateLetters = all.filter(item => item.recipient === myNickname);
+        updateBadge();
+        if (document.getElementById('mailboxModal').classList.contains('active')) renderInbox();
+      }
+    }
+
+    function renderTree() {
+      const layer = document.getElementById('ornamentsLayer');
+      const hint = document.getElementById('treeHint');
+      if (!publicLetters.length) {
+        layer.innerHTML = '';
+        hint.textContent = 'ยังไม่มีจดหมายบนต้นเลย มาแขวนใบแรกกันเถอะ! 🎄';
+        return;
+      }
+      hint.textContent = `มีจดหมายแขวนอยู่ ${publicLetters.length} ฉบับ กดเพื่อเปิดซองอ่านได้เลย 💌`;
+      const tilts = [-14, 11, -7, 16, -12, 8, -16, 13, -5, 10];
+      layer.innerHTML = publicLetters.map((item, idx) => {
+        const [x, y] = getOrnamentPos(idx);
+        const icon = ICONS[idx % ICONS.length];
+        const tilt = tilts[idx % tilts.length];
+        return `<button class="ornament" style="left:${x}%; top:${y}%; --tilt:${tilt}deg; background:${item.color || '#ef4444'}; animation-delay:${(idx % 5) * 0.3}s;" onclick="openReadLetter('public', ${idx})" title="จาก: ${escapeHtml(item.author || 'ไม่ระบุตัวตน')}">${icon}</button>`;
+      }).join('');
+    }
+
+    function updateBadge() {
+      const badge = document.getElementById('notifBadge');
+      const unread = privateLetters.filter(l => !seenIds.includes(l.id)).length;
+      if (unread > 0) {
+        badge.style.display = 'flex';
+        badge.textContent = unread > 9 ? '9+' : unread;
+      } else {
+        badge.style.display = 'none';
+      }
+    }
+
+    function openReadLetter(source, idx) {
+      const item = source === 'public' ? publicLetters[idx] : privateLetters[idx];
+      if (!item) return;
+      currentReadSource = source;
+      currentReadIndex = idx;
+
+      if (source === 'private' && !seenIds.includes(item.id)) {
+        seenIds.push(item.id);
+        localStorage.setItem('xmas_seen_ids', JSON.stringify(seenIds));
+        updateBadge();
+        renderInbox();
+      }
+      const dateStr = item.createdAtMs ? new Date(item.createdAtMs).toLocaleString('th-TH', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }) : '';
+      document.getElementById('readContent').innerHTML = `
+        ${item.starImage ? `<img src="${item.starImage}" alt="drawing">` : ''}
+        <p>${escapeHtml(item.message)}</p>
+        <div class="letter-meta">จาก: ${escapeHtml(item.author || 'ผู้ไม่ประสงค์ออกนาม')} • ${dateStr}</div>
+      `;
+
+      refreshReadModalAdminUI();
+
+      const scene = document.getElementById('envelopeScene');
+      scene.classList.remove('open');
+      const btnOpen = document.getElementById('btnToggleOpen');
+      if (btnOpen) btnOpen.textContent = '✉️ กางจดหมายอ่าน';
+      document.getElementById('envHint').textContent = 'แตะที่ซองจดหมายหรือปุ่มด้านล่างเพื่อกางจดหมายอ่าน 💌';
+      document.getElementById('readModal').classList.add('active');
+    }
+
+    function toggleEnvelopeOpen(event) {
+      if (event) event.stopPropagation();
+      const scene = document.getElementById('envelopeScene');
+      if (!scene) return;
+      const isOpen = scene.classList.toggle('open');
+      const btnOpen = document.getElementById('btnToggleOpen');
+      if (btnOpen) btnOpen.textContent = isOpen ? '📥 พับเก็บจดหมาย' : '✉️ กางจดหมายอ่าน';
+      document.getElementById('envHint').textContent = isOpen
+        ? 'กดพับเก็บหรือเลื่อนอ่านข้อความด้านในได้เลย ✨'
+        : 'แตะที่ซองจดหมายหรือปุ่มด้านล่างเพื่อกางจดหมายอ่าน 💌';
+    }
+
+    function handleBackdropClose(event, modalId) {
+      if (event.target && event.target.id === modalId) {
+        if (modalId === 'readModal') closeEnvelopeModal();
+        else closeModal(modalId);
+      }
+    }
+
+    function closeEnvelopeModal() {
+      document.getElementById('envelopeScene').classList.remove('open');
+      closeModal('readModal');
+    }
+
+    async function deleteCurrentLetter() {
+      if (!isAdmin) return showToast('ต้องเข้าสู่โหมดแอดมินก่อนจึงจะลบจดหมายได้');
+      if (currentReadSource !== 'public' || currentReadIndex < 0) return;
+      const item = publicLetters[currentReadIndex];
+      if (!item) return;
+      if (!confirm('ต้องการลบจดหมายฉบับนี้ออกจากต้นคริสต์มาสใช่ไหม?')) return;
+
+      const btnDel = document.getElementById('btnDeleteLetter');
+      btnDel.disabled = true;
+      btnDel.textContent = 'กำลังลบ...';
+
+      try {
+        if (useFirebase && db && item.id) {
+          await db.collection('xmas_tree_letters').doc(String(item.id)).delete();
+          publicLetters.splice(currentReadIndex, 1);
+          renderTree();
+        } else {
+          publicLetters.splice(currentReadIndex, 1);
+          localStorage.setItem('xmas_tree_public', JSON.stringify(publicLetters));
+          renderTree();
+        }
+        closeEnvelopeModal();
+        showToast('ลบจดหมายเรียบร้อยแล้ว 🗑️');
+      } catch (e) {
+        console.error('deleteCurrentLetter error:', e);
+        showToast(`ลบไม่สำเร็จ: ${e.code || 'ตรวจสอบ Firestore Rules'}`);
+      } finally {
+        btnDel.disabled = false;
+        btnDel.textContent = '🗑️ ลบจดหมายนี้';
+      }
+    }
+
+    function renderInbox() {
+      const status = document.getElementById('myBoxStatus');
+      const list = document.getElementById('inboxList');
+      if (!myNickname) {
+        status.textContent = 'ยังไม่ได้ตั้งชื่อเล่นเลย กดปุ่มเปลี่ยนชื่อเล่นเพื่อเปิดตู้นะ';
+        list.innerHTML = '';
+        return;
+      }
+      status.textContent = `ตู้จดหมายส่วนตัวของ: ${myNickname}`;
+      if (!privateLetters.length) {
+        list.innerHTML = `<p style="text-align:center; font-size:0.9rem; color:#e2e8f0;">ยังไม่มีจดหมายส่งเข้ามาหา "${escapeHtml(myNickname)}"</p>`;
+        return;
+      }
+      list.innerHTML = privateLetters.map((item, idx) => {
+        const isUnread = !seenIds.includes(item.id);
+        return `
+          <div class="inbox-item ${isUnread ? 'unread' : ''}" onclick="openReadLetter('private', ${idx})">
+            <div class="inbox-head">
+              <span>${isUnread ? '🔴 ใหม่! ' : ''}จาก: ${escapeHtml(item.author || 'ไม่ระบุตัวตน')}</span>
+              <span>เปิดซอง 💌</span>
+            </div>
+            <div class="inbox-preview">${escapeHtml(item.message)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setWriteMode(mode) {
+      writeMode = mode;
+      document.getElementById('modeTree').classList.toggle('active', mode === 'tree');
+      document.getElementById('modePrivate').classList.toggle('active', mode === 'private');
+      document.getElementById('recipientGroup').style.display = mode === 'private' ? 'block' : 'none';
+      document.getElementById('ornamentStyleGroup').style.display = mode === 'tree' ? 'block' : 'none';
+    }
+
+    function openWriteModal(mode, preselectFriend) {
+      setWriteMode(mode);
+      if (preselectFriend) {
+        const sel = document.getElementById('recipientSelect');
+        if (!Array.from(sel.options).some(o => o.value === preselectFriend)) {
+          const opt = document.createElement('option');
+          opt.value = preselectFriend;
+          opt.textContent = preselectFriend;
+          sel.appendChild(opt);
+        }
+        sel.value = preselectFriend;
+      }
+      document.getElementById('writeModal').classList.add('active');
+    }
+
+    async function submitLetter() {
+      const message = document.getElementById('messageInput').value.trim();
+      const author = document.getElementById('authorInput').value.trim() || 'ผู้ไม่ประสงค์ออกนาม';
+      const recipient = document.getElementById('recipientSelect').value;
+
+      if (!message && !hasDrawn) return showToast('อย่าลืมเขียนข้อความหรือวาดรูปบนกระดาษนะ!');
+      if (writeMode === 'private' && !recipient) return showToast('เลือกชื่อเพื่อนที่จะส่งจดหมายให้ก่อนนะ!');
+
+      const btn = document.getElementById('btnSubmit');
+      btn.disabled = true;
+      btn.textContent = 'กำลังปิดซอง...';
+
+      const payload = {
+        id: 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        type: writeMode,
+        recipient: writeMode === 'private' ? recipient : '',
+        author,
+        message: message || '✨ (ส่งภาพวาดแทนคำพูด)',
+        color: selectedColor,
+        starImage: hasDrawn ? canvas.toDataURL('image/png') : '',
+        createdAtMs: Date.now()
+      };
+
+      try {
+        if (useFirebase) {
+          const { id, ...docData } = payload;
+          await db.collection('xmas_tree_letters').add(docData);
+        } else {
+          if (writeMode === 'tree') {
+            publicLetters.push(payload);
+            localStorage.setItem('xmas_tree_public', JSON.stringify(publicLetters));
+            renderTree();
+          } else {
+            const all = JSON.parse(localStorage.getItem('xmas_tree_private') || '[]');
+            all.unshift(payload);
+            localStorage.setItem('xmas_tree_private', JSON.stringify(all));
+            listenPrivateMailbox();
+          }
+        }
+        document.getElementById('messageInput').value = '';
+        document.getElementById('authorInput').value = '';
+        clearCanvas();
+        closeModal('writeModal');
+        showToast(writeMode === 'tree' ? 'แขวนจดหมายบนต้นแล้ว! 🎄' : `ส่งเข้าตู้ "${recipient}" เรียบร้อย! 💌`);
+      } catch (e) {
+        console.error(e);
+        showToast('ส่งไม่สำเร็จ ตรวจสอบการตั้งค่า Firebase');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'ใส่ซองส่งเลย! 💌';
+      }
+    }
+
+    // Canvas กระดาษเปล่า + บรัช 4 แบบ
+    const canvas = document.getElementById('drawCanvas');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+    let lastPos = null;
+
+    function resetCanvasBg() {
+      ctx.save();
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = '#fffdf6';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.restore();
+    }
+    resetCanvasBg();
+
+    function getPos(e) {
+      const r = canvas.getBoundingClientRect();
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (cx - r.left) * (canvas.width / r.width),
+        y: (cy - r.top) * (canvas.height / r.height)
+      };
+    }
+
+    function sprayDots(p, size) {
+      ctx.save();
+      ctx.fillStyle = paintColor;
+      ctx.shadowBlur = 0;
+      const count = 18;
+      const radius = size * 1.8;
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const dist = Math.random() * radius;
+        const dx = p.x + Math.cos(angle) * dist;
+        const dy = p.y + Math.sin(angle) * dist;
+        ctx.globalAlpha = 0.28 + Math.random() * 0.4;
+        ctx.fillRect(dx, dy, 2, 2);
+      }
+      ctx.restore();
+    }
+
+    function startDraw(e) {
+      drawing = true;
+      hasDrawn = true;
+      lastPos = getPos(e);
+      const size = Number(document.getElementById('brushSize').value);
+      if (currentBrush === 'spray') {
+        sprayDots(lastPos, size);
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(lastPos.x, lastPos.y);
+      }
+    }
+
+    function moveDraw(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      const p = getPos(e);
+      const size = Number(document.getElementById('brushSize').value);
+
+      if (currentBrush === 'spray') {
+        sprayDots(p, size);
+      } else {
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = currentBrush === 'eraser' ? size * 2.2 : size;
+        if (currentBrush === 'eraser') {
+          ctx.strokeStyle = '#fffdf6';
+          ctx.shadowBlur = 0;
+        } else if (currentBrush === 'glow') {
+          ctx.strokeStyle = paintColor;
+          ctx.shadowColor = paintColor;
+          ctx.shadowBlur = 12;
+        } else {
+          ctx.strokeStyle = paintColor;
+          ctx.shadowBlur = 0;
+        }
+        ctx.beginPath();
+        ctx.moveTo(lastPos.x, lastPos.y);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+        ctx.restore();
+      }
+      lastPos = p;
+    }
+
+    canvas.addEventListener('mousedown', startDraw);
+    canvas.addEventListener('mousemove', moveDraw);
+    window.addEventListener('mouseup', () => drawing = false);
+    canvas.addEventListener('touchstart', startDraw, { passive: false });
+    canvas.addEventListener('touchmove', moveDraw, { passive: false });
+    window.addEventListener('touchend', () => drawing = false);
+
+    function clearCanvas() { resetCanvasBg(); hasDrawn = false; }
+
+    document.querySelectorAll('.swatch').forEach(el => {
+      el.addEventListener('click', () => {
+        document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+        el.classList.add('active');
+        selectedColor = el.dataset.color;
+      });
+    });
+
+    function openMailboxModal() { renderInbox(); document.getElementById('mailboxModal').classList.add('active'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+    function copyShareLink() {
+      const url = window.location.origin + window.location.pathname;
+      navigator.clipboard.writeText(url).then(() => showToast('คัดลอกลิงก์ต้นคริสต์มาสแล้ว!'));
+    }
+    function copyMyPrivateLink() {
+      if (!myNickname) return openNicknameModal();
+      const url = `${window.location.origin}${window.location.pathname}?to=${encodeURIComponent(myNickname)}`;
+      navigator.clipboard.writeText(url).then(() => showToast('คัดลอกลิงก์ตู้ส่วนตัวแล้ว! ส่งให้เพื่อนได้เลย'));
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+    function escapeAttr(s) {
+      return String(s).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // ระบบดนตรีคริสต์มาสแบบกล่องดนตรี / กรุ๊งกริ๊ง (Web Audio API)
+    // =========================================================================
+    let audioCtx = null;
+    let isMusicPlaying = false;
+    let musicTimer = null;
+    let noteIndex = 0;
+
+    const NOTES = {
+      C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00, B5: 987.77,
+      G4: 392.00, REST: 0
+    };
+
+    const MELODY = [
+      ['E5', 0.3], ['E5', 0.3], ['E5', 0.6],
+      ['E5', 0.3], ['E5', 0.3], ['E5', 0.6],
+      ['E5', 0.3], ['G5', 0.3], ['C5', 0.45], ['D5', 0.15], ['E5', 0.9],
+      ['REST', 0.3],
+      ['F5', 0.3], ['F5', 0.3], ['F5', 0.45], ['F5', 0.15],
+      ['F5', 0.3], ['E5', 0.3], ['E5', 0.3], ['E5', 0.15], ['E5', 0.15],
+      ['E5', 0.3], ['D5', 0.3], ['D5', 0.3], ['E5', 0.3], ['D5', 0.6], ['G5', 0.6],
+      ['REST', 0.4],
+      ['G4', 0.35], ['C5', 0.35], ['C5', 0.2], ['D5', 0.2], ['C5', 0.2], ['B5', 0.2],
+      ['A5', 0.35], ['A5', 0.35], ['A5', 0.35],
+      ['D5', 0.35], ['D5', 0.2], ['E5', 0.2], ['D5', 0.2], ['C5', 0.2],
+      ['B5', 0.35], ['G4', 0.35], ['G4', 0.35],
+      ['E5', 0.35], ['E5', 0.2], ['F5', 0.2], ['E5', 0.2], ['D5', 0.2],
+      ['C5', 0.35], ['A5', 0.35], ['G4', 0.2], ['G4', 0.2],
+      ['A5', 0.35], ['D5', 0.35], ['B5', 0.35], ['C5', 0.8],
+      ['REST', 0.8]
+    ];
+
+    function playChimeNote(freq, duration) {
+      if (!audioCtx || freq <= 0) return;
+      const now = audioCtx.currentTime;
+
+      const osc1 = audioCtx.createOscillator();
+      const gain1 = audioCtx.createGain();
+      osc1.type = 'sine';
+      osc1.frequency.setValueAtTime(freq, now);
+      gain1.gain.setValueAtTime(0.001, now);
+      gain1.gain.linearRampToValueAtTime(0.28, now + 0.015);
+      gain1.gain.exponentialRampToValueAtTime(0.001, now + duration + 0.9);
+      osc1.connect(gain1);
+      gain1.connect(audioCtx.destination);
+      osc1.start(now);
+      osc1.stop(now + duration + 0.95);
+
+      const osc2 = audioCtx.createOscillator();
+      const gain2 = audioCtx.createGain();
+      osc2.type = 'triangle';
+      osc2.frequency.setValueAtTime(freq * 2, now);
+      gain2.gain.setValueAtTime(0.001, now);
+      gain2.gain.linearRampToValueAtTime(0.08, now + 0.01);
+      gain2.gain.exponentialRampToValueAtTime(0.0008, now + duration + 0.45);
+      osc2.connect(gain2);
+      gain2.connect(audioCtx.destination);
+      osc2.start(now);
+      osc2.stop(now + duration + 0.5);
+    }
+
+    function scheduleNextNote() {
+      if (!isMusicPlaying) return;
+      const [note, dur] = MELODY[noteIndex];
+      playChimeNote(NOTES[note], dur);
+      noteIndex = (noteIndex + 1) % MELODY.length;
+      musicTimer = setTimeout(scheduleNextNote, dur * 1000);
+    }
+
+    async function toggleMusic() {
+      const btn = document.getElementById('musicBtn');
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      isMusicPlaying = !isMusicPlaying;
+      if (isMusicPlaying) {
+        if (audioCtx.state === 'suspended') await audioCtx.resume();
+        btn.classList.add('playing');
+        btn.textContent = '🔔 ปิดเพลงกรุ๊งกริ๊ง';
+        scheduleNextNote();
+      } else {
+        clearTimeout(musicTimer);
+        if (audioCtx.state === 'running') await audioCtx.suspend();
+        btn.classList.remove('playing');
+        btn.textContent = '🔇 เปิดเพลงกรุ๊งกริ๊ง';
+      }
+    }
+
+    initPalette();
+    initStatus();
+    createEffects();
+    listenFriends();
+    listenPublicTree();
+    listenPrivateMailbox();
+  </script>
+</body>
+</html>
